@@ -14,12 +14,20 @@ class DatabaseSeeder extends Seeder
      * Seed the application's database.
      */
     public function run(): void
-    {
-        // User::factory(10)->create();
+{
+    $password = env('ADMIN_PASSWORD');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+    if (! $password) {
+        throw new \RuntimeException('Define ADMIN_PASSWORD en el .env antes de ejecutar el seeder.');
     }
+
+    $admin = User::firstOrNew(['email' => env('ADMIN_EMAIL', 'admin@appweb.test')]);
+
+    $admin->forceFill([
+        'name' => 'Administrador',
+        'password' => $password, // el cast 'hashed' del modelo la cifra
+        'rol' => 'administrador',
+        'activo' => true,
+    ])->save();
+}
 }

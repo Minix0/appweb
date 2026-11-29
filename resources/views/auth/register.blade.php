@@ -28,6 +28,20 @@
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
+<!-- Identificación -->
+<div class="mt-4">
+    <x-input-label for="identificacion" value="Identificación" />
+    <x-text-input id="identificacion" class="block mt-1 w-full" type="text" name="identificacion" :value="old('identificacion')" required />
+    <x-input-error :messages="$errors->get('identificacion')" class="mt-2" />
+</div>
+
+<!-- Teléfono -->
+<div class="mt-4">
+    <x-input-label for="telefono" value="Teléfono" />
+    <x-text-input id="telefono" class="block mt-1 w-full" type="tel" name="telefono" :value="old('telefono')" required />
+    <x-input-error :messages="$errors->get('telefono')" class="mt-2" />
+</div>
+
         <!-- Confirm Password -->
         <div class="mt-4">
             <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
