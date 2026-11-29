@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\Cliente;
 use App\Models\User;
+use App\Support\Normalizador;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -30,14 +31,23 @@ class RegisteredUserController extends Controller
      *
      * @throws ValidationException
      */
-     public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse
     {
+        $request->merge([
+            'identificacion' => Normalizador::digitos($request->input('identificacion')),
+            'telefono' => Normalizador::telefono($request->input('telefono')),
+        ]);
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class, 'unique:clientes,correo'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'identificacion' => ['required', 'string', 'max:30', 'regex:/^[A-Za-z0-9\-]+$/', 'unique:clientes,identificacion'],
-            'telefono' => ['required', 'string', 'regex:/^[0-9+\-\s()]{7,20}$/'],
+            'identificacion' => ['required', 'regex:/^(\d{11}|\d{9})$/', 'unique:clientes,identificacion'],
+            'telefono' => ['required', 'regex:/^(809|829|849)\d{7}$/'],
+        ], [
+            'identificacion.regex' => 'La identificación debe ser una cédula (11 dígitos) o un RNC (9 dígitos).',
+            'identificacion.unique' => 'Ya existe un cliente con esa identificación.',
+            'telefono.regex' => 'El teléfono debe ser dominicano: 809, 829 o 849 seguido de 7 dígitos.',
         ]);
 
         $user = DB::transaction(function () use ($request) {

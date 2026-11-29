@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +18,13 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+// Módulo de clientes
+Route::middleware(['auth', 'rol:administrador,empleado'])->group(function () {
+    Route::resource('clientes', ClienteController::class)->except(['show', 'destroy']);
+});
 
-Route::middleware(['auth', 'rol:administrador'])->get('/admin-prueba', fn () => 'Zona de administrador');
+Route::middleware(['auth', 'rol:administrador'])
+    ->patch('clientes/{cliente}/estado', [ClienteController::class, 'cambiarEstado'])
+    ->name('clientes.estado');
+
+require __DIR__.'/auth.php';
