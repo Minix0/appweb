@@ -30,4 +30,9 @@ class User extends Authenticatable
 
     public function cliente(): HasOne { return $this->hasOne(Cliente::class); }
     public function empleado(): HasOne { return $this->hasOne(Empleado::class); }
+
+    public function cambiosHistorial(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Historial::class, 'usuario_id');
+    }
 }

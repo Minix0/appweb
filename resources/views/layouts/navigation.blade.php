@@ -22,6 +22,13 @@
                             Clientes
                         </x-nav-link>
                     @endif
+
+                    @if (Auth::user()->rol === 'administrador')
+                        <x-nav-link :href="route('empleados.index')" :active="request()->routeIs('empleados.*')">Empleados</x-nav-link>
+                        <x-nav-link :href="route('solicitudes.index')" :active="request()->routeIs('solicitudes.*') || request()->routeIs('clientes.historial')">Solicitudes</x-nav-link>
+                    @elseif (Auth::user()->rol === 'empleado')
+                        <x-nav-link :href="route('solicitudes.index')" :active="request()->routeIs('solicitudes.*') || request()->routeIs('clientes.historial')">Mis solicitudes</x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -83,6 +90,12 @@
                 <x-responsive-nav-link :href="route('clientes.index')" :active="request()->routeIs('clientes.*')">
                     Clientes
                 </x-responsive-nav-link>
+            @endif
+            @if (Auth::user()->rol === 'administrador')
+                <x-responsive-nav-link :href="route('empleados.index')" :active="request()->routeIs('empleados.*')">Empleados</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('solicitudes.index')" :active="request()->routeIs('solicitudes.*') || request()->routeIs('clientes.historial')">Solicitudes</x-responsive-nav-link>
+            @elseif (Auth::user()->rol === 'empleado')
+                <x-responsive-nav-link :href="route('solicitudes.index')" :active="request()->routeIs('solicitudes.*') || request()->routeIs('clientes.historial')">Mis solicitudes</x-responsive-nav-link>
             @endif
         </div>
 
