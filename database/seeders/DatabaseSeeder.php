@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
         'password' => $password, // el cast 'hashed' del modelo la cifra
         'rol' => 'administrador',
         'activo' => true,
+        'email_verified_at' => now(),
     ])->save();
 }
 }
