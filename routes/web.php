@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\ClienteController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReporteController;
+use App\Http\Controllers\ServicioController;
 use App\Http\Controllers\SolicitudController;
 use Illuminate\Support\Facades\Route;
 
@@ -10,9 +13,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -43,6 +44,15 @@ Route::middleware(['auth', 'rol:administrador,empleado'])->group(function () {
     Route::patch('solicitudes/{solicitud}/asignacion', [SolicitudController::class, 'asignar'])->middleware('rol:administrador')->name('solicitudes.asignar');
     Route::patch('solicitudes/{solicitud}/estado', [SolicitudController::class, 'cambiarEstado'])->name('solicitudes.estado');
     Route::get('clientes/{cliente}/historial', [SolicitudController::class, 'historialCliente'])->name('clientes.historial');
+});
+
+// Catálogo de servicios y reportes: solo administrador.
+Route::middleware(['auth', 'rol:administrador'])->group(function () {
+    Route::resource('servicios', ServicioController::class)->except(['show', 'destroy']);
+    Route::patch('servicios/{servicio}/estado', [ServicioController::class, 'cambiarEstado'])->name('servicios.estado');
+
+    Route::get('reportes', [ReporteController::class, 'index'])->name('reportes.index');
+    Route::get('reportes/exportar', [ReporteController::class, 'exportar'])->name('reportes.exportar');
 });
 
 require __DIR__.'/auth.php';

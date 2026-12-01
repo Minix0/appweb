@@ -1,3 +1,86 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Base de diseño de AppWeb
+   Paleta: grises neutros + índigo (acento). Los estados de las solicitudes
+   usan los mismos colores en insignias y en los gráficos de reportes.
+   ------------------------------------------------------------------ */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Foco visible y consistente para quien navega con teclado */
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 2px solid #4f46e5;
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, ::before, ::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    /* Enlace "Saltar al contenido" (visible solo al enfocarlo con Tab) */
+    .skip-link {
+        @apply sr-only;
+    }
+    .skip-link:focus {
+        @apply not-sr-only fixed left-4 top-4 z-[60] rounded-md bg-white px-4 py-2 text-sm font-semibold text-indigo-700 shadow-lg ring-2 ring-indigo-600;
+    }
+
+    /* Botones */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-md border border-transparent px-4 py-2 text-xs font-semibold uppercase tracking-widest transition duration-150 ease-in-out disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-primario { @apply bg-gray-800 text-white hover:bg-gray-700 active:bg-gray-900; }
+    .btn-secundario { @apply border-gray-300 bg-white text-gray-700 hover:bg-gray-50; }
+    .btn-peligro { @apply bg-red-600 text-white hover:bg-red-500 active:bg-red-700; }
+
+    /* Contenedores */
+    .tarjeta { @apply rounded-lg bg-white p-5 shadow-sm; }
+    .tarjeta-titulo { @apply text-sm font-semibold text-gray-700; }
+    .kpi-valor { @apply mt-1 text-3xl font-bold tabular-nums text-gray-900; }
+    .kpi-etiqueta { @apply text-xs font-medium uppercase tracking-wide text-gray-500; }
+
+    /* Mensajes */
+    .alerta-ok { @apply rounded-md bg-green-100 p-4 text-green-800; }
+    .alerta-error { @apply rounded-md bg-red-100 p-4 text-red-800; }
+
+    /* Campos de formulario (para vistas nuevas) */
+    .campo { @apply mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500; }
+    .campo[aria-invalid='true'] { @apply border-red-500; }
+
+    /* Tablas responsivas */
+    .tabla-datos { @apply min-w-full divide-y divide-gray-200 text-sm; }
+    .tabla-datos thead { @apply bg-gray-50 text-left text-gray-600; }
+    .tabla-datos th { @apply px-4 py-3 font-medium; }
+    .tabla-datos td { @apply px-4 py-3; }
+    .tabla-datos tbody { @apply divide-y divide-gray-200; }
+
+    /* Insignias (el color nunca va solo: siempre llevan texto) */
+    .insignia { @apply inline-flex items-center rounded-full px-2 py-1 text-xs font-medium; }
+    .insignia-pendiente { @apply bg-blue-100 text-blue-800; }
+    .insignia-en_proceso { @apply bg-orange-100 text-orange-800; }
+    .insignia-en_espera { @apply bg-yellow-100 text-yellow-800; }
+    .insignia-finalizada { @apply bg-teal-100 text-teal-800; }
+    .insignia-activo { @apply bg-green-100 text-green-800; }
+    .insignia-inactivo { @apply bg-gray-200 text-gray-700; }
+
+    /* Modal de confirmación (resources/js/componentes/modal-confirmacion.js) */
+    .modal-confirmacion {
+        @apply m-auto w-[calc(100%-2rem)] max-w-md rounded-lg border-0 bg-white p-0 shadow-2xl;
+    }
+    .modal-confirmacion::backdrop { @apply bg-gray-900/50; }
+    .modal-confirmacion__cuerpo { @apply p-6; }
+    .modal-confirmacion__titulo { @apply text-lg font-semibold text-gray-900; }
+    .modal-confirmacion__mensaje { @apply mt-2 text-sm text-gray-600; }
+    .modal-confirmacion__acciones { @apply mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end; }
+}

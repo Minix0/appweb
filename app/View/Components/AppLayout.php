@@ -7,6 +7,11 @@ use Illuminate\View\View;
 
 class AppLayout extends Component
 {
+    /** Título de la pestaña del navegador (opcional): <x-app-layout titulo="Servicios"> */
+    public function __construct(public ?string $titulo = null)
+    {
+    }
+
     /**
      * Get the view / contents that represents the component.
      */
